@@ -13,14 +13,6 @@ inputs:
   path:
     description: 'Directory path under workspace to mount the drive to'
     required: false
-  filesystem-type:
-    description: 'File system type for empty disk (e.g., ext4, btrfs, xfs)'
-    required: false
-    default: 'btrfs'
-  mkfs-options:
-    description: 'Additional options to pass to mkfs command (space-separated)'
-    required: false
-    default: '-M -d single -m single'
   mount-options:
     description: 'Additional options to pass to mount command (space-separated)'
     required: false
@@ -34,7 +26,9 @@ inputs:
       When 'true' (default 'false'), eagerly fetch the drive's contents
       in the background after mount completes. Subsequent reads in the
       job hit a local cache instead of paying network latency on first
-      read.
+      read. When 'false', checkout spends at most 500 ms warming recorded
+      priority blocks needed by the filesystem mount; the previous budget was
+      20 seconds.
 
       Recommended for read-heavy consumers (test jobs, build jobs that
       read most of the drive). Leave off for drives where the consumer
